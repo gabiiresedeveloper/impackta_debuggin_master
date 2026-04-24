@@ -1,0 +1,4 @@
+<br />
+<b>Warning</b>:  mysqli::mysqli():  in <b>C:\xampp\htdocs\web_version3-master\connect.php</b> on line <b>10</b><br />
+<br />
+<b>Warning</b>:  mysqli::set_charset(): Couldn't fetch mysqli in <b>C:\xampp\htdocs\web_version3-master\connect.php</b> on line <b>11</b><br />

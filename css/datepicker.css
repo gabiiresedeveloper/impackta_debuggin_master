@@ -1,0 +1,55 @@
+/* CALENDAR CUSTOM SIZE*/
+
+/* -- WIDTH*/
+.daterangepicker .drp-calendar{
+  max-width: 270px !important;
+}
+
+.daterangepicker .calendar-table th, .daterangepicker .calendar-table td{
+  width:50px !important;
+  height:35px !important; /* CELL HEIGHT => TABLE HEIGHT*/
+}
+
+/* -- HEIGHT*/
+
+
+/* FONTS */
+
+.daterangepicker{font-family: 'negrita'; border:none;} 
+
+/* COLORS */
+
+/* -- Table BKG*/
+
+.drp-calendar{background-color: #636365;}
+.calendar-table{background-color: #636365 !important; border:none !important;}
+
+
+/* -- Month and days */
+.daterangepicker th{color:#1AC1F0;}
+.daterangepicker .month{ color:white; font-size: 14px !important;}
+.daterangepicker .next:hover span{ border-color:black !important;}
+.daterangepicker .prev:hover span{ border-color:black !important}
+
+.daterangepicker td.off, .daterangepicker td.off.in-range, .daterangepicker td.off.start-date, .daterangepicker td.off.end-date{
+  background:transparent;
+}
+
+
+.daterangepicker button{border:none;}
+.datrangepicker .applyBtn{background-color: #1AC1F0; color: white;}
+.daterangepicker .available{color:white;}
+.daterangepicker .drp-selected{color:#999999;}
+
+.daterangepicker td.in-range{
+  background-color: #0D7491;
+  color: white;
+}
+
+.daterangepicker td.active, .daterangepicker td.active:hover{
+  background-color: #1AC1F0;
+}
+
+/* ARROWS */
+
+.daterangepicker .calendar-table .next span, .daterangepicker .calendar-table .prev span{ border-color:white ; }

@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+
+<html style="width: 100%">
+<head>
+	<meta charset="UTF-8">
+	<script type="text/javascript" src="js/jquery.js"></script>
+	<script type="text/javascript" src="js/jquery-3.1.1.min.js"></script>
+	<script type="text/javascript" src="js/chart.js"></script>
+	<script type="text/javascript" src="js/jquery-ui.js"></script>
+	<script type="text/javascript" src="js/jquery.dataTables.js"></script>
+
+	<link rel="stylesheet" type="text/css" href="css/jquery-ui.css">
+	<link rel="stylesheet" type="text/css" href="css/styles.css">
+	<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.min.css">
+
+
+	<title>Informe diario V3</title>
+	<style>	
+
+		@font-face{
+			font-family: "negrita";
+			src: url(fonts/FutuBd__.ttf) format("truetype");
+		}
+
+
+		@font-face{
+			font-family: "cuerpo";
+			src: url(fonts/FutuBk__.ttf) format("truetype");
+		}
+
+		#bodyTabla > tr:nth-child(odd) {
+			background-color: #f2f2f2;
+		}
+		#bodyTabla > tr:hover {
+			background-color: #1A85AD;
+			color: white;
+		}
+
+		.select{
+			border: 1px solid #c8c9cb;
+			-moz-appearance: none;
+			-webkit-appearance: none;
+			appearance: none;
+			background-color: transparent;
+			background-image: none;
+			background: url("img/combobox.png") no-repeat 96% center;
+			font-family: "cuerpo", Arial, Helvetica, sans-serif;
+			outline: none;
+			height:30px;
+			padding-left:10px;
+			padding-right:10px;
+		}
+
+		.select:hover{
+			border: 1px solid #1ac1f0;
+		}
+
+		.input_fecha{
+			border: 1px solid #c8c9cb;	
+			background:  url("img/fecha2.png") no-repeat 96% center;	
+			font-family: "cuerpo", Arial, Helvetica, sans-serif;
+			padding-left:10px;
+			padding-right:10px;
+		}
+		.input_fecha2{
+			border: 1px solid #c8c9cb;	
+			background:  url("img/fecha.png") no-repeat 96% center;	
+			font-family: "cuerpo", Arial, Helvetica, sans-serif;
+			padding-left:10px;
+			padding-right:10px;
+		}
+
+
+		.input_fecha:focus{
+			border: 1px solid #1ac1f0;
+		}
+
+
+
+		.input_buscar{
+			border: 1px solid #c8c9cb;
+			background: url("img/lupa.png") no-repeat 98% center;	
+			font-family: "cuerpo", Arial, Helvetica, sans-serif;
+			padding-left:10px;
+			padding-right:10px;
+		}
+
+
+		.input_buscar:focus{
+			border: 1px solid #1ac1f0;
+		}
+
+
+
+		.input_nuevo{
+			border: 1px solid #c8c9cb;
+			background: url("img/nuevo_2.png") no-repeat 98% center;	
+			font-family: "cuerpo", Arial, Helvetica, sans-serif;
+			padding-left:10px;
+			padding-right:10px;
+		}
+
+
+		.input_nuevo:focus{
+			border: 1px solid #1ac1f0;
+		}
+
+
+		input{
+			background-color: transparent;
+			outline: none;
+			height:26px;
+			padding-left:10px;
+			padding-right:10px;
+			font-family: "cuerpo", Arial, Helvetica, sans-serif;
+		}
+
+
+		.input{
+			border: 1px solid #c8c9cb;	
+		}
+
+		.input:focus {
+			border: 1px solid #1ac1f0;
+		}
+
+
+
+		.input_oscuro{
+			border: 1px solid #c8c9cb;
+			color:#c8c9cb;
+		}
+
+		.input_oscuro:focus {
+			border: 1px solid #1ac1f0;
+		}
+
+		input[type=number]::-webkit-inner-spin-button { 
+			background: url('img/input_number.png') no-repeat 50% 50%;  
+			-moz-appearance: none;
+			-webkit-appearance: none;
+			appearance: none;
+			cursor:pointer;
+			width:19px;
+		}
+
+		input[type=checkbox] {
+			display: none;	
+		}
+
+
+		input[type=checkbox] + label{
+			display: inline-block;
+			width: 10px;
+			height: 10px;
+			padding-left: 20px;
+			background-position: 0 0;
+			background-repeat: no-repeat;
+			line-height: 10px;
+			cursor: pointer;
+		}
+
+		input[type=checkbox]:checked + label{
+			background-position: left -10px;
+		}
+
+		.label{
+			background-image:url('img/checkbox.png');
+		}
+
+
+		.label_oscuro{
+			background-image:url('img/checkbox2.png');
+		}
+	</style>
+</head>
+<body style="/*background: -webkit-linear-gradient(top,  #00BCEB 5%, white 25%);background-repeat:no-repeat;overflow-x: hidden;*/">
+	<div id="divEspera" style="display: none;color: white;width: 100vw; height: 100vh;position: fixed; background-color: rgba(0,0,0,0.4);font-size: 34pt; font-weight: 900;overflow: hidden;">
+		<span style="position: absolute;top: 45%; width: 100%; text-align: center;">Esperando respuesta del servidor...<br/>Espere...</span>
+	</div>
+	<div class="xl" id="Titulo" style="float: left;width: 100%;margin-bottom: 0px;">
+		<span style="float:left;font-family: negrita; font-size: 40pt;color: #29C1F0;font-style: italic;padding: 25px;">Informe diario 3.0</span>
+	</div>
+	<!-- <div class="xl" id="cabezara" style="float: left; width: 100%;margin-bottom: 0px;"> -->
+		<!-- <span id="fechaHoy" style="font-family: negrita; font-weight: 900; margin-left: 50px;">
+			Hoy:
+			<span id="fechaHoyFormatoTexto" style="font-family: cuerpo; font-weight: 400; ">
+
+			</span>	 -->
+			<div style="float: left;width: 100%;margin-top: 0px;margin-bottom: 35px;" class="xl">
+				<span id="fechaConsulta" style="font-family: negrita; font-weight: 900; margin-left: 50px; width: 20%;float: left;">
+					Dia consultado:
+					<span id="fechaConsultaFormatoTexto" style="font-family: cuerpo; font-weight: 400; ">
+
+					</span>	
+					<span id="selectFechaConsultaFormatoTexto" style="font-family: cuerpo; font-weight: 400; display: none">
+						<input class="input_fecha" type="text" id="selectFechaInforme" style="width:215px; margin-left:20px;margin-right: 20px;"/>
+					</span>	
+					<span id="imagenCambioFecha" style="cursor: pointer;background-color: deepskyblue;border-radius: 50%;padding-left: 5px;padding-top: 5px;" onclick="editarFechaInforme();">
+						<img src="img/editar.png">
+					</span>
+					<span id="imagenConfirmaCambioFecha" style="cursor: pointer;background-color: deepskyblue;border-radius: 50%;padding-left: 5px;padding-top: 5px;; display: none" onclick="confirmarFechaInforme();">
+						<img src="img/seleccionado.png">
+					</span>
+				</span>
+
+				<span id="periodoConsulta" style="font-family: negrita; font-weight: 900; margin-left: 50px;width: 20%;float: left;">
+					Periodo consultado:
+					<span id="periodoConsultaFormatoTexto" style="font-family: cuerpo; font-weight: 400; ">
+
+					</span>	
+				</span>
+				<span id="diasHabilesPeriodoConsulta" style="font-family: negrita; font-weight: 900; margin-left: 50px;width: 20%;float: left;">
+					Dias habiles:
+					<span id="diasHabilesPeriodoConsultaFormatoTexto" style="font-family: cuerpo; font-weight: 400; ">
+
+					</span>	
+				</span>
+				<span id="diasConsultaPeriodoConsulta" style="font-family: negrita; font-weight: 900; margin-left: 50px;width: 20%;float: left;">
+					Dias transcurridos:
+					<span id="diasConsultaPeriodoConsultaFormatoTexto" style="font-family: cuerpo; font-weight: 400; ">
+
+					</span>	
+				</span>
+			</div>
+		</span>
+		<!-- </div> -->
+		<div class="xl" id="resumen" class="xl" id="cabezara" style="float: left; width: 100%;">
+			<span id="resumenFechaConsulta" style="font-family: negrita; font-weight: 900; margin-left: 50px;border: 1px solid;padding: 15px 0 15px 5px;width: calc(20% - 7px);float: left;">
+				Envios de ayer:
+				<span id="resumeFechaConsultaFormatoTexto" style="font-family: cuerpo; font-weight: 400; ">
+					0
+				</span>	
+			</span>
+
+			<span id="resumenPeriodoConsulta" style="font-family: negrita; font-weight: 900; margin-left: 50px;border: 1px solid;padding: 15px 0 15px 5px;width: calc(20% - 7px);float: left;">
+				Envios acumulados:
+				<span id="resumenPeriodoConsultaFormatoTexto" style="font-family: cuerpo; font-weight: 400; ">
+					0
+				</span>	
+			</span>
+
+			<span id="resumenPeriodoMesConsulta" style="font-family: negrita; font-weight: 900; margin-left: 50px;border: 1px solid;padding: 15px 0 15px 5px;width: calc(20% - 7px);float: left;">
+				Envios mes anterior:
+				<span id="resumenPeriodoConsultaMesFormatoTexto" style="font-family: cuerpo; font-weight: 400; ">
+					0
+				</span>	
+			</span>
+
+			<span id="resumenPeriodoAnoConsulta" style="font-family: negrita; font-weight: 900; margin-left: 50px;border: 1px solid;padding: 15px 0 15px 5px;width: calc(20% - 7px);float: left;">
+				Envios año anterior:
+				<span id="resumenPeriodoConsultaAnoFormatoTexto" style="font-family: cuerpo; font-weight: 400; ">
+					0
+				</span>	
+			</span>
+		</div>
+
+		<div class="xl" id="resumen" class="xl" id="cabezara" style="float: left; width: 100%;margin-bottom: 35px;margin-top: 5px;">
+			<span id="resumenMedia" style="font-family: negrita; font-weight: 900; margin-left: 50px;width: 20%;float: left;">
+				Media de envios:
+				<span id="resumenMediaFormatoTexto" style="font-family: cuerpo; font-weight: 400; ">
+					0
+				</span>	
+			</span>
+
+			<span id="resumenPrevisionConsulta" style="font-family: negrita; font-weight: 900; margin-left: 50px;width: 20%;float: left;">
+				Envios Previstos:
+				<span id="resumenPrevisionConsultaFormatoTexto" style="font-family: cuerpo; font-weight: 400; ">
+					0
+				</span>	
+			</span>
+		</div>
+		<div class="xl" id="resumenDesviaciones" class="xl" id="cabezara1" style="float: left; width: 100%;margin-bottom: 0px;margin-top: -25px;">
+			<span id="desviacionMedia" style="font-family: negrita; font-weight: 900; margin-left: 50px;width: 20%;float: left;">
+				Desviacion de media:
+				<span id="resumenDesviacionMedia" style="font-family: cuerpo; font-weight: 400; ">
+					0%
+				</span>	
+			</span>
+			<span id="desviacionPrevistoMesAnterior" style="font-family: negrita; font-weight: 900; margin-left: 50px;width: 20%;float: left;">
+				Desviacion prevision - mes anterior:
+				<span id="resumenDesviacionPrevistoMesAnterior" style="font-family: cuerpo; font-weight: 400; ">
+					0%
+				</span>	
+			</span>
+			<span id="desviacionPrevistoAnoAnterior" style="font-family: negrita; font-weight: 900; margin-left: 50px;width: 20%;float: left;">
+				Desviacion prevision - año anterior:
+				<span id="resumenDesviacionPrevistoAnoAnterior" style="font-family: cuerpo; font-weight: 400; ">
+					0%
+				</span>	
+			</span>
+		</div>
+		<div id="selectorRangosPorDia" style="float: left; width: 100%;margin-top: 35px;margin-left: 70px;">
+
+			<!-- <select id="seletorFechasPorDia" class="select" style="float:left;width: 280px;" onchange="cambioSelect()">
+				<option value="1" selected="selected">De dia 1 a dia consultado</option>
+				<option value="2">Periodo determinado</option>
+			</select> -->
+			<div id="seccionRangosPorDia" style="float: left;width: 100%;">
+				<input class="input_fecha2" type="text" id="rangoDesde" style="width:215px; float:left; margin-left:20px;" onchange="cambiaPeriodo();" />
+				<div style="float:left; width:20px; height:1px; background:#00C0F3; margin-top: 15px;">&nbsp;</div>
+				<input class="input_fecha2" type="text" id="rangoHasta" style="width:215px; float:left;" onchange="cambiaPeriodo();" />
+				<button type="" style="border: none;padding: 5px;font-family: inherit;margin: 2px;float: right;margin-right: 100px;" onclick="ajustar();">AJUSTAR GRAFICO</button>
+			</div>
+		</div>
+		<div class="xl" id="div_grafica_por_dia" style="float:left; width:98%;">                
+			<div id="mostrar_grafica_por_dia" style="float:left; width:100%;">
+				
+				<div style="float:left; width:100%;margin-bottom: 25px;height: 300px;">
+					<div style="font-size: 16px;font-weight: 900;margin-top:35px;margin-bottom: 10px;">Detalle envios acumulado por dia</div>
+					<canvas id="graficoPorDia" style="width:100;" ></canvas>
+				</div>
+				<div id="legendGraficoPorDia" style="float: left; width: 100%;margin-top: 25px;" class="legend"></div>
+
+			</div>
+		</div>
+		<div class="xl" id="div_grafica_agencias" style="float:left; width:98%;">                
+			<div id="mostrar_grafica_agencias" style="float:left; width:100%;">
+				<div style="float:left; width:50%;margin-bottom: 25px;height: 300px;">
+					<div style="font-size: 16px;font-weight: 900;text-align: center;margin-bottom: 10px;">Envios acumulados por EMPRESA</div>
+					<canvas id="graficoAgencias" style="width:300px;" ></canvas>
+				</div>
+				<div style="float:left; width:50%;margin-bottom: 25px;height: 300px;">
+					<div style="font-size: 16px;font-weight: 900;text-align: center;margin-bottom: 10px;">Envios acumulados por TIPO</div>
+					<canvas id="tipoAlbaran" style="width:300px;" ></canvas>
+				</div>
+				<div style="width: 100%; float: left;">
+					<div id="legendGraficoAgencias" style="float: left; width: 50%;margin-top: -6px;margin-bottom: 15px;text-align: center;" class="legend"></div>
+					<div id="legendtipoAlbaran" style="float: left; width: 50%;margin-top: -6px;margin-bottom: 15px;text-align: center;margin-left: 10px;" class="legend"></div>
+				</div>
+			</div>
+		</div>
+		<div class="xl" id="div_grafica_servicios" style="float:left; width:98%;">                
+			<div id="mostrar_grafica_servicios" style="float:left; width:100%;">
+				<button id="btnAjustaCols" onclick="fijarCols()" style="border: none;padding: 5px;font-family: inherit;margin: 2px;float: right;margin-right: 100px;">AGRUPAR COLUMNAS</button>
+				<div style="float:left; width:100%;margin-bottom: 25px;height: 500px;">
+					<div style="font-size: 16px;font-weight: 900;text-align: center;margin-bottom: 10px;">Envios por SERVICIO</div>
+					<canvas id="graficoServicios" style="width:300px;" ></canvas>
+				</div>
+
+
+			<!-- <div style="width: 100%; float: left;">
+				<div id="legendGraficoAgencias" style="float: left; width: 50%;margin-top: -6px;margin-bottom: 15px;text-align: center;" class="legend"></div>
+				<div id="legendtipoAlbaran" style="float: left; width: 50%;margin-top: -6px;margin-bottom: 15px;text-align: center;margin-left: 10px;" class="legend"></div>
+			</div> -->
+		</div>
+	</div>
+	<div class="xl" style="width: 100vw;" id="divTablaServicios">
+		<table id="tablaServicios" class="display" style="width: 100%;">
+			<!-- <caption>Descripcion de envios por servicio/dia</caption> -->
+			<thead id="cabezeraTabla">
+				<tr><th>0</th></tr>
+			</thead>
+			<tbody id="bodyTabla">
+				<tr><td>0</td></tr>
+			</tbody>
+		</table>
+	</div>
+</body>
+<script type="text/javascript">
+	var arraySemana = ["","Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo"];
+	var arrayMes = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+	var grafico1 = undefined;
+	var grafico2 = undefined;
+	var grafico3 = undefined;
+	var grafico4 = undefined;
+
+	var fechas = undefined;
+	var data = [];
+	var data1 = [];
+	var labels = [];
+	var fechasTabla = undefined;
+	var serviciosTabla = undefined;
+	var datosTabla = undefined;
+	var variableBoolean = false;
+	var variableMode = "point";
+
+	cargaFechas();
+	cargarGraficoDiario(0);
+	
+	function fijarCols(){
+		variableBoolean = !variableBoolean;
+		if (!variableBoolean) {
+			$("#btnAjustaCols").html("AGRUPAR COLUMNAS");
+			variableMode = 'point';
+		}else{
+			$("#btnAjustaCols").html("DESAGRUPAR COLUMNAS");
+			variableMode = 'index';
+		}
+		cargarGraficoServiciosActualizar();
+	}
+
+
+	function ajustar(){
+		//corremos todo el array una posicion.
+		var datos = grafico1.data.datasets[0].data;
+		var temp = [];
+		temp.push(0);
+		for (var i = 0; i < grafico1.data.datasets[0].data.length; i++) {
+			temp.push(grafico1.data.datasets[0].data[i]);
+		}
+		temp.pop();
+		grafico1.data.datasets[0].data = temp;
+		grafico1.update();
+
+	}
+
+
+	function cargaFechas(n){
+		var param = {"fecha": n};
+		$.ajax({
+			url: 'php/carga_fechas.php',
+			data: param,
+			type: 'post',
+			success: function (response) { 
+				console.log(response);
+				fechas = response; 
+				cargarMedias(response);
+				var hoy = new Date(response.HOY);
+				//$("#fechaHoyFormatoTexto").html(" " + arraySemana[hoy.getDay()]+ ", " + hoy.getDate() + " de " + arrayMes[hoy.getMonth()] + " de " + hoy.getFullYear());
+				$("#fechaConsultaFormatoTexto").html(response.AYER.split("-")[2] + "/" + response.AYER.split("-")[1] + "/" + response.AYER.split("-")[0]);
+				$("#periodoConsultaFormatoTexto").html(
+					response.DIA_UNO_CURRENT.split("-")[2] + "/" + response.DIA_UNO_CURRENT.split("-")[1] + "/" + response.DIA_UNO_CURRENT.split("-")[0] +
+					" a " + 
+					response.AYER.split("-")[2] + "/" + response.AYER.split("-")[1] + "/" + response.AYER.split("-")[0]
+					);
+				$("#selectFechaInforme").val((hoy.getDate()-1)+"/"+(hoy.getMonth()+1)+"/"+hoy.getFullYear());
+				$("#diasHabilesPeriodoConsultaFormatoTexto").html(response.DIAS_HABILES);
+				$("#diasConsultaPeriodoConsultaFormatoTexto").html(response.DIAS_TRANSCURRIDOS);
+				
+			}, dataType: "json"
+		});
+	}
+
+	function cargarGraficoDiario(id) {	
+		var ctx = document.getElementById('graficoPorDia').getContext('2d');
+		
+		var datasets = [];
+		var config = {
+			type: 'line',
+			data: {
+				datasets:[{
+					data: data,
+					backgroundColor: "#CC1905",
+					borderColor: "#CC1905",
+					fill: false,
+					label: "Actualidad",
+					pointRadius: '0',
+				},
+				{
+					data: data1,
+					backgroundColor: "rgb(26, 193, 240)",
+					borderColor: "rgb(26, 193, 240)",
+					fill: false,
+					pointRadius: '0',
+					label: "Año pasado",
+				}],
+				labels: labels
+			},
+			options: {
+				maintainAspectRatio: false,
+				reponsive: true,
+				legend:{
+					display: false
+				},
+				tooltips: {
+					callbacks: {
+						title: function (tooltipItem, data) { 
+							//var item = tooltipItem.index;
+							//var fecha = tooltipItem.xLabel.split("/");
+							// if (grafic == 1) {
+							// 	fecha[2] = parseInt(fecha[2]-1);								
+							// }
+							//return 1; //fecha[2]; 
+						},
+						label: function(tooltipItem, datas) {
+							console.log(tooltipItem);
+
+							var grafic = tooltipItem.datasetIndex;
+							var item = tooltipItem.index;
+							var value = 0;
+							value = datas.datasets[grafic].data[item];
+							var fecha = tooltipItem.xLabel.split("/");
+							if (grafic == 1) {
+								fecha[2] = parseInt(fecha[2]-1);
+								tooltipItem.xLabel = fecha[0]+"/"+fecha[1]+"/"+fecha[2]
+								console.log(tooltipItem.xLabel);
+							}else{
+								tooltipItem.xLabel = fecha[0]+"/"+fecha[1]+"/"+fecha[2];
+								console.log(tooltipItem.xLabel);
+
+							}
+							return fecha[0] + "/" + fecha[1] + "/" + fecha[2] + " >>> " + value;
+						},
+						footer: function (tooltipItem, data) { 
+							//return "..."; 
+						}
+					}
+				}, 
+				
+			}
+		};
+    	//creamos el grafico vacio.
+    	grafico1 = new Chart(ctx,config);
+    	var respuesta = 0;
+    	//0 es por defecto
+    	if (id == 0) {
+    		if (fechas == undefined) {
+    			var temporizador = setInterval(function (){
+    				respuesta = comprobador(fechas);	
+    				if (respuesta == 1) {
+    					clearInterval(temporizador);
+    					var param = {"fechas": JSON.stringify(fechas)};
+
+    					$.ajax({
+    						url: 'php/cargar_grafico_envios_por_dia.php',
+    						data: param,
+    						type: 'post',
+    						success: function (response) {  
+    							console.log(response);
+    							for (var i = 0; i < response[0].length; i++) {
+    								data.push(response[0][i][0]);
+    								
+    								labels.push(response[0][i][2]);
+    								grafico1.update();
+    							}
+    							for (var i = 0; i < response[0].length; i++) {
+    								data1.push(response[1][i][0]);
+    								grafico1.update();
+    							}
+    							
+    							$("#legendGraficoPorDia").html(grafico1.generateLegend());
+    							$("#rangoDesde").val(response[0][0][2]);
+    							console.log(response[0][0][2]);
+    							$("#rangoHasta").val(response[0][(response[0].length-1)][2]);
+    							console.log(response[0][(response[0].length-1)][2]);
+
+    							$("#rangoDesde").datepicker("option", "maxDate", new Date(response[0][(response[0].length-1)][2].split("/")[2],(response[0][(response[0].length-1)][2].split("/")[1]),(response[0][(response[0].length-1)][2].split("/")[0])-1));
+    							var fechaTemporal = $("#rangoDesde").val().split("/")[2]+"-"+$("#rangoDesde").val().split("/")[1]+"-"+$("#rangoDesde").val().split("/")[0];
+    							var fechaIntTemporal = new Date(fechaTemporal);
+    							$("#rangoHasta").datepicker("option", "minDate", new Date(fechaIntTemporal.getFullYear(), fechaIntTemporal.getMonth(), fechaIntTemporal.getDate()));
+    							cargarGraficoAgencias();
+    							cargarGraficaTipoAlbaran();
+    							cargarGraficoServicios();
+    						}, dataType: "json"
+    					});
+    				}
+    			} , 100);
+    		}else{
+    			var param = {"fechas": JSON.stringify(fechas)};
+
+    			$.ajax({
+    				url: 'php/cargar_grafico_envios_por_dia.php',
+    				data: param,
+    				type: 'post',
+    				success: function (response) {  
+    					console.error("Problemas con el servidor! POngase en contacto con Informatica.")
+    				}, dataType: "json"
+    			});
+    		}
+    		
+    	}else if(id ==1){
+
+    	}
+    }
+
+
+    function cargarGraficoServicios() {	
+    	var ctx = document.getElementById('graficoServicios').getContext('2d');
+    	var backgroundColors = ["#C0392B","#E74C3C","#9B59B6","#8E44AD","#2980B9","#3498DB","#1ABC9C","#16A085","#27AE60","#2ECC71","#F1C40F","#F39C12","#E67E22","#D35400","#ECF0F1","#BDC3C7","#95A5A6","#7F8C8D","#34495E2","#2C3E50","#CC9900","#CC9933","#CC9966","#CC9999","#CC99CC","#CC99FF","#FF99FF","#FF99CC","#FF9999","#FF9966","#FF9933","#FF9900"];
+    	var labels = [];
+		//var datas = [];
+		var datasets1 = [];
+		var config = {
+			type: 'bar',
+			data: {
+				datasets:datasets1,
+				labels: labels
+			},
+			options: {
+				maintainAspectRatio: false,
+				reponsive: true,
+				legend:{
+					display: true,
+					position: 'bottom',
+					fullWidth: true,
+					labels: {
+						boxWidth: 20
+					}
+				},
+				tooltips: {
+					mode: variableMode,
+					intersect: false,
+					position: "average",
+					yAlign: 'bottom'
+				},
+				scales: {
+					xAxes: [{
+						stacked: variableBoolean,
+					}],
+					yAxes: [{
+						stacked: false
+					}]
+				}
+			}
+		};
+    	//creamos el grafico vacio.
+    	grafico4 = new Chart(ctx,config);
+
+    	respuesta = comprobador(fechas);	
+    	if (respuesta == 1) {
+    		var param = {"fechas": JSON.stringify(fechas)};
+
+    		$.ajax({
+    			url: 'php/cargar_grafico_servicios_por_dia.php',
+    			data: param,
+    			type: 'post',
+    			success: function (response) {  
+    				console.log(response);
+    				for (var i = 0; i < response[1].length; i++) {
+    					labels.push(response[1][i]);
+    					grafico4.update();
+    				}
+
+					//creamos el dataset
+					
+					for (var i = 0; i < response[2].length; i++) {
+						var t = {
+							label : response[2][i],
+							backgroundColor : backgroundColors[i],
+							data: [] 
+						};
+						datasets1.push(t);
+					}
+
+					for (var x = 0; x < labels.length; x++) {
+						var fecha = labels[x][0];
+						var temp = [];
+
+						for (var y = 0; y < datasets1.length; y++) {
+							var servicio = datasets1[y].label;
+							found = false;
+							for (var z = 0; z < response[0].length; z++) {
+
+								if (response[0][z][2] == fecha && response[0][z][3] == servicio) {
+									datasets1[y].data.push(response[0][z][0]);
+									found = true;
+								}
+							}
+							if (!found) {
+								datasets1[y].data.push(0);
+							}
+						}
+					}
+					console.log(datasets1);
+					fechasTabla = labels;
+					serviciosTabla = datasets1;
+					datosTabla = response;
+					actulizaTabla();
+					grafico4.update();
+				}, dataType: "json"
+			});
+    	}
+    	
+
+    }
+
+    function cargarMedias(x){
+    	var param = {"fechas": JSON.stringify(x)};
+    	
+    	$.ajax({
+    		url: 'php/cargar_medias.php',
+    		data: param,
+    		type: 'post',
+    		beforeSend: function(respon) {    
+    			$("#divEspera").show();
+    		},
+    		success: function (response) { 
+    			$("#divEspera").hide(); 
+    			$("#resumeFechaConsultaFormatoTexto").html(response.HOY);
+    			$("#resumenPeriodoConsultaFormatoTexto").html(response.ACUMULADO);
+    			$("#resumenPeriodoConsultaMesFormatoTexto").html(response.MES_PASADO);
+    			$("#resumenPeriodoConsultaAnoFormatoTexto").html(response.ANO_PASADO);
+    			$("#resumenMediaFormatoTexto").html(Math.round(response.ACUMULADO/$("#diasConsultaPeriodoConsultaFormatoTexto").html()));
+    			$("#resumenPrevisionConsultaFormatoTexto").html(Math.round($("#resumenMediaFormatoTexto").html()*$("#diasHabilesPeriodoConsultaFormatoTexto").html()));
+    			//LENAMOS LA TABLA DE DESVIACIONES.
+    			$("#resumenDesviacionMedia").html(parseFloat($("#resumeFechaConsultaFormatoTexto").html() / $("#resumenMediaFormatoTexto").html()).toFixed(3)+"%");
+    			$("#resumenDesviacionPrevistoMesAnterior").html(parseFloat($("#resumenPrevisionConsultaFormatoTexto").html() / $("#resumenPeriodoConsultaMesFormatoTexto").html()).toFixed(3)+"%");
+    			$("#resumenDesviacionPrevistoAnoAnterior").html(parseFloat($("#resumenPrevisionConsultaFormatoTexto").html() / $("#resumenPeriodoConsultaAnoFormatoTexto").html()).toFixed(3)+"%");
+
+    		},dataType: "json"
+    	});
+    }
+
+    function comprobador(varibale){
+    	if (varibale == undefined) {
+    		return 0;
+    	}else{
+    		return 1;
+    	}
+    }
+
+    function editarFechaInforme(){
+    	$("#imagenCambioFecha").hide();
+    	$("#fechaConsultaFormatoTexto").hide();
+    	$("#selectFechaConsultaFormatoTexto").show();
+    	$("#imagenConfirmaCambioFecha").show();
+    }
+
+    function confirmarFechaInforme() {
+    	/*
+		aqui cambia el periodo de todo.
+		CUIDADO!
+		*/
+		$("#imagenCambioFecha").show();
+		$("#fechaConsultaFormatoTexto").show().html($("#selectFechaInforme").val());
+		$("#selectFechaConsultaFormatoTexto").hide();
+		$("#imagenConfirmaCambioFecha").hide();
+		cargaFechas($("#selectFechaInforme").val());
+	}
+
+	function cambioSelect(){
+		var option = $("#seletorFechasPorDia option:selected").attr("value");
+		if (option == 1) {
+			$("#seccionRangosPorDia").hide();
+			var param = {"fechas":JSON.stringify(fechas) }
+			$.ajax({
+				url: 'php/cargar_grafico_envios_por_dia.php',
+				data: param,
+				type: 'post',
+				beforeSend: function(respon) {    
+					$("#divEspera").show();
+				},
+				success: function (response) {
+					$("#divEspera").hide();
+					data = [];
+					data1 = [];
+					labels = [];
+					grafico1.clear();  
+					console.log(response);
+					for (var i = 0; i < response[0].length; i++) {
+						data.push(response[0][i][0]);
+						labels.push(response[0][i][2]);
+
+					}
+					console.log(grafico1);
+					grafico1.config.data.datasets["0"].data = data;
+					grafico1.config.data.labels = labels;
+					grafico1.update();
+
+					for (var i = 0; i < response[1].length; i++) {
+						data1.push(response[1][i][0]);
+
+					}
+					grafico1.config.data.datasets["1"].data = data1;
+					grafico1.update();
+
+
+					$("#legendGraficoPorDia").html(grafico1.generateLegend());
+					//cargarGraficoAgencias();
+				}, dataType: "json"
+			});
+
+		}else if (option == 2) {
+			$("#seccionRangosPorDia").show();
+		}
+	}
+
+	function cambiaPeriodo(){
+		$("#rangoDesde").datepicker("option", "maxDate", new Date($("#rangoHasta").val().split("/")[2],($("#rangoHasta").val().split("/")[1])-1,($("#rangoHasta").val().split("/")[0])-1));
+		var fechaTemporal = $("#rangoDesde").val().split("/")[2]+"-"+$("#rangoDesde").val().split("/")[1]+"-"+$("#rangoDesde").val().split("/")[0];
+		var fechaIntTemporal = new Date(fechaTemporal);
+		$("#rangoHasta").datepicker("option", "minDate", new Date(fechaIntTemporal.getFullYear(), fechaIntTemporal.getMonth(), (fechaIntTemporal.getDate()+1)));
+		var fechasTemp = fechas;
+		fechasTemp.DIA_UNO_CURRENT = $("#rangoDesde").val().split("/")[2]+"-"+$("#rangoDesde").val().split("/")[1]+"-"+$("#rangoDesde").val().split("/")[0];
+		fechasTemp.AYER = $("#rangoHasta").val().split("/")[2]+"-"+$("#rangoHasta").val().split("/")[1]+"-"+$("#rangoHasta").val().split("/")[0];
+		fechasTemp.DIA_UNO_ANYO_PASADO = ($("#rangoDesde").val().split("/")[2]-1)+"-"+$("#rangoDesde").val().split("/")[1]+"-"+$("#rangoDesde").val().split("/")[0];
+		fechasTemp.FIN_DE_MES_ANYO_PASADO = ($("#rangoHasta").val().split("/")[2]-1)+"-"+$("#rangoHasta").val().split("/")[1]+"-"+$("#rangoHasta").val().split("/")[0];
+
+		var param = {"fechas":JSON.stringify(fechasTemp) }
+		$.ajax({
+			url: 'php/cargar_grafico_envios_por_dia.php',
+			data: param,
+			type: 'post',
+			beforeSend: function(respon) {    
+				$("#divEspera").show();
+			},
+			success: function (response) {
+				$("#divEspera").hide();
+				data = [];
+				data1 = [];
+				labels = [];
+				grafico1.clear();  
+				console.log(response);
+				for (var i = 0; i < response[0].length; i++) {
+					data.push(response[0][i][0]);
+					labels.push(response[0][i][2]);
+					
+				}
+				console.log(grafico1);
+				grafico1.config.data.datasets["0"].data = data;
+				grafico1.config.data.labels = labels;
+				grafico1.update();
+				
+				for (var i = 0; i < response[1].length; i++) {
+					data1.push(response[1][i][0]);
+				}
+				grafico1.config.data.datasets["1"].data = data1;
+				grafico1.update();
+
+
+				$("#legendGraficoPorDia").html(grafico1.generateLegend());
+				cargarGraficoAgenciasActualizar();
+				cargarGraficoTipoActualizar();
+				cargarGraficoServiciosActualizar();
+			}, dataType: "json"
+		});
+	}
+
+	function cargarGraficoServiciosActualizar(){
+		grafico4.destroy();
+
+		var ctx = document.getElementById('graficoServicios').getContext('2d');
+		var backgroundColors = ["#C0392B","#E74C3C","#9B59B6","#8E44AD","#2980B9","#3498DB","#1ABC9C","#16A085","#27AE60","#2ECC71","#F1C40F","#F39C12","#E67E22","#D35400","#ECF0F1","#BDC3C7","#95A5A6","#7F8C8D","#34495E2","#2C3E50","#CC9900","#CC9933","#CC9966","#CC9999","#CC99CC","#CC99FF","#FF99FF","#FF99CC","#FF9999","#FF9966","#FF9933","#FF9900"];
+		var labels = [];
+		//var datas = [];
+		var datasets1 = [];
+		var config = {
+			type: 'bar',
+			data: {
+				datasets:datasets1,
+				labels: labels
+			},
+			options: {
+				maintainAspectRatio: false,
+				reponsive: true,
+				legend:{
+					display: true,
+					position: 'bottom',
+					fullWidth: true,
+					labels: {
+						boxWidth: 20
+					}
+				},
+				tooltips: {
+					mode: variableMode,
+					intersect: false,
+					position: "average",
+					yAlign: 'bottom'
+				},
+				scales: {
+					xAxes: [{
+						stacked: variableBoolean,
+					}],
+					yAxes: [{
+						stacked: false
+					}]
+				}
+			}
+		};
+    	//creamos el grafico vacio.
+    	grafico4 = new Chart(ctx,config);
+    	
+    	var desde1 = $("#rangoDesde").val();
+    	var desde = desde1.split("/")[2]+"-"+desde1.split("/")[1]+"-"+desde1.split("/")[0]
+    	var hasta1 = $("#rangoHasta").val();
+    	var hasta = hasta1.split("/")[2]+"-"+hasta1.split("/")[1]+"-"+hasta1.split("/")[0]
+
+    	param = {
+    		AYER: hasta, 
+    		DIA_UNO_CURRENT: desde
+    	}
+
+    	$.ajax({
+    		url: 'php/cargar_grafico_servicios_por_dia_actualiza.php',
+    		data: param,
+    		type: 'post',
+    		success: function (response) {  
+    			console.log(response);
+    			for (var i = 0; i < response[1].length; i++) {
+    				labels.push(response[1][i]);
+    				grafico4.update();
+    			}
+
+					//creamos el dataset
+					
+					for (var i = 0; i < response[2].length; i++) {
+						var t = {
+							label : response[2][i],
+							backgroundColor : backgroundColors[i],
+							data: [] 
+						};
+						datasets1.push(t);
+					}
+
+					for (var x = 0; x < labels.length; x++) {
+						var fecha = labels[x][0];
+						var temp = [];
+
+						for (var y = 0; y < datasets1.length; y++) {
+							var servicio = datasets1[y].label;
+							found = false;
+							for (var z = 0; z < response[0].length; z++) {
+
+								if (response[0][z][2] == fecha && response[0][z][3] == servicio) {
+									datasets1[y].data.push(response[0][z][0]);
+									found = true;
+								}
+							}
+							if (!found) {
+								datasets1[y].data.push(0);
+							}
+						}
+					}
+					console.log(datasets1);
+					fechasTabla = labels;
+					serviciosTabla = datasets1;
+					datosTabla = response;
+					actulizaTabla();
+					grafico4.update();
+				}, dataType: "json"
+			});
+    	
+    	
+    }
+
+    function actulizaTabla(){
+    	//construyo la cabezera
+    	var cabezera = "<tr>";
+    	cabezera += "<th style='text-align: left;'>Fecha</th>";
+    	for (var i = 0; i < serviciosTabla.length; i++) {
+    		cabezera += "<th style='text-align: left;'>" + serviciosTabla[i].label[0] + "</th>";
+    	}
+    	cabezera += "<th style='text-align: left;'>Total</th></tr>";
+    	$("#cabezeraTabla").html(cabezera);
+
+    	var body = "";
+
+
+    	for (var x = 0; x < fechasTabla.length; x++) {
+    		body += "<tr><td>" + fechasTabla[x][0] + "</td>";
+
+    		var fecha = fechasTabla[x][0];
+    		var subtotal = 0;
+    		for (var y = 0; y < serviciosTabla.length; y++) {
+    			var servicio = serviciosTabla[y].label;
+    			found = false;
+    			for (var z = 0; z < datosTabla[0].length; z++) {
+
+    				if (datosTabla[0][z][2] == fecha && datosTabla[0][z][3] == servicio) {
+    					//serviciosTabla[y].data.push(datosTabla[0][z][0]);
+    					found = true;
+    					body += "<td>" + datosTabla[0][z][0] + "</td>";
+    					subtotal += parseInt(datosTabla[0][z][0]);
+    				}
+    			}
+    			if (!found) {
+    				serviciosTabla[y].data.push(0);
+    				body += "<td>0</td>";
+    			}
+    		}
+    		body += "<td>" + subtotal + "</td></tr>";
+    	}
+    	$("#bodyTabla").html(body);
+    }
+
+    function cargarGraficoAgenciasActualizar(){
+    	try {
+    		grafico2.data.datasets[0].data = "";
+    		//grafico2.data.datasets[1].data = "";
+    		grafico2.update();
+
+    	}
+    	catch(error) {
+    		console.log("limpio!");
+    	}
+
+    	var desde = $("#rangoDesde").val();
+    	var hasta = $("#rangoHasta").val();
+
+    	param = {
+    		"desde": desde,
+    		"hasta": hasta
+    	}
+
+    	$.ajax({
+    		url: 'php/carga_grafico_agencias.php',
+    		data: param,
+    		type: 'post',
+    		beforeSend: function(respon) {    
+    			$("#divEspera").show();
+    		},
+    		success: function (response) { 
+    			$("#divEspera").hide();
+    			for (var i = 0; i < response[0].length; i++) {
+    				v = response[0][i][0];
+    				//v1 = response[1][i][0];
+    				grafico2.data.datasets[0].data.push(v);
+    				//grafico2.data.datasets[1].data.push(v1);
+    				grafico2.update();
+    			};
+
+    			grafico2.update();
+    			$("#legendGraficoAgencias").html(grafico2.generateLegend());
+    		}, dataType: "json"
+    	});
+    }
+
+    function cargarGraficoTipoActualizar(){
+    	try {
+    		grafico3.data.datasets[0].data = "";
+    		//grafico3.data.datasets[1].data = "";
+    		grafico3.update();
+
+    	}
+    	catch(error) {
+    		console.log("limpio!");
+    	}
+
+    	var desde = $("#rangoDesde").val();
+    	var hasta = $("#rangoHasta").val();
+
+    	param = {
+    		"desde": desde,
+    		"hasta": hasta
+    	}
+
+    	$.ajax({
+    		url: 'php/carga_grafico_tipo.php',
+    		data: param,
+    		type: 'post',
+    		beforeSend: function(respon) {    
+    			$("#divEspera").show();
+    		},
+    		success: function (response) { 
+    			$("#divEspera").hide();
+    			for (var i = 0; i < response[0].length; i++) {
+    				v = response[0][i][0];
+    				//v1 = response[1][i][0];
+    				grafico3.data.datasets[0].data.push(v);
+    				//grafico3.data.datasets[1].data.push(v1);
+    				grafico3.update();
+    			};
+
+    			grafico3.update();
+    			$("#legendGraficoTipo").html(grafico3.generateLegend());
+    		}, dataType: "json"
+    	});
+    }
+
+    function cargarGraficaTipoAlbaran(){
+    	try {
+    		grafico3.clear();
+    		data = [];
+    		dataDia = [];
+    		labels = [];
+    	}
+    	catch(error) {
+    		console.log("No es posible limpiar el grafico.");
+    	}
+
+    	var data = [];
+    	var dataDia = [];
+    	var colors = [];
+    	var labels = [];
+    	var totalP =100;
+    	var config = {
+    		type: 'doughnut',
+    		data: {
+    			datasets: [
+    			// {
+    			// 	data: data,
+    			// 	backgroundColor: ["#148AAD","#1AC1F0","#D4AC0D","#C0392B" ],
+    			// 	// hoverBorderWidth: 1,
+    			// 	// hoverBorderColor:["#148AAD","#1AC1F0","#D4AC0D","#C0392B" ],
+    			// 	// borderWidth: 5,
+    			// 	// borderColor: 'white'
+    			// },
+    			{
+    				data: dataDia,
+    				backgroundColor: ["#148AAD","#1AC1F0","#D4AC0D","#C0392B" ],
+    				// hoverBorderWidth: 1,
+    				// hoverBorderColor:["#148AAD","#1AC1F0","#D4AC0D","#C0392B" ],
+    				// borderWidth: 5,
+    				// borderColor: 'white'
+    			}
+    			],
+    			labels: ["Paqueteria Nacional", "Paqueteria Internacional", "Paleteria Nacional", "Paleteria Internacional"],
+
+    		},
+
+    		options: {
+    			// segmentShowStroke: 55,
+    			// legend:{
+    			// 	display: false
+    			// },
+    			// maintainAspectRatio: false,
+    			// responsive: true,
+    			// cutoutPercentage: 60,
+    			rotation: -1 * Math.PI,
+    			circumference: 1 * Math.PI,
+    			legend:{
+    				display: false
+    			},
+    			maintainAspectRatio: false,
+    			responsive: true,
+    			cutoutPercentage: 60,
+    			tooltips: {
+
+    				callbacks: {
+    					label: function(tooltipItem, datas) {
+    						var circulo = tooltipItem.datasetIndex;
+    						var item = tooltipItem.index;
+    						var total = 0;
+    						var value = 0;
+
+							//definimos el total
+							for (var i = 0; i < datas.datasets[circulo].data.length; i++) {
+								total +=  parseInt(datas.datasets[circulo].data[i]);
+							}
+							value = parseInt(datas.datasets[circulo].data[item]);
+							return value + " - "+((parseInt(value)*100)/total).toFixed(2)+ "%";
+						}
+					}
+				},     
+			}
+		};
+
+		var ctx = document.getElementById('tipoAlbaran').getContext('2d');
+		grafico3 = new Chart(ctx,config);
+		var desde = $("#rangoDesde").val();
+		var hasta = $("#rangoHasta").val();
+
+		param = {
+			"desde": desde,
+			"hasta": hasta
+		}
+
+		$.ajax({
+			url: 'php/carga_grafico_tipo.php',
+			data: param,
+			type: 'post',
+			beforeSend: function(respon) {    
+				$("#divEspera").show();
+			},
+			success: function (response) { 
+				$("#divEspera").hide();
+				console.log(response); 
+				// for (var i = 0; i < response[0].length; i++) {
+				// 	v = response[0][i][0];
+				// 	l = response[0][i][1];
+				// 	if (l == "E") {
+				// 		l = "Paqueteria Nacional";
+				// 	}else if(l == "Y"){
+				// 		l = "Paqueteria Internacional";
+				// 	}else if(l == "P"){
+				// 		l = "Paleteria Nacional";
+				// 	}else if(l == "Q"){
+				// 		l = "Paleteria Internacional";
+				// 	}
+				// 	data.push(v);
+				// 	//labels.push(l);
+				// };
+				 //labels = [];
+				 for (var i = 0; i < response[0].length; i++) {
+				 	v = response[0][i][0];
+				 	l = response[0][i][1];
+				 	if (l == "E") {
+				 		l = "Paqueteria Nacional";
+				 	}else if(l == "Y"){
+				 		l = "Paqueteria Internacional";
+				 	}else if(l == "P"){
+				 		l = "Paleteria Nacional";
+				 	}else if(l == "Q"){
+				 		l = "Paleteria Internacional";
+				 	}
+				 	dataDia.push(v);
+				 	
+				 	
+				 };
+				 var max = 4;
+				 var veces = max - dataDia.length;
+				 if (veces > 0) {
+				 	for (var i = 0; i < veces; i++) {
+				 		dataDia.push(0);
+				 	}	
+				 }
+
+				 grafico3.update();
+				 $("#legendtipoAlbaran").html(grafico3.generateLegend());
+				}, dataType: "json"
+			});
+	}
+	function cargarGraficoAgencias(){
+		try {
+			grafico2.clear();
+			data = [];
+			dataDia = [];
+			labels = [];
+		}
+		catch(error) {
+			console.log("No es posible limpiar el grafico.");
+		}
+
+		var data = [];
+		var dataDia = [];
+		var colors = [];
+		var labels = [];
+		var totalP =100;
+		var config = {
+			type: 'doughnut',
+			data: {
+				datasets: [
+				// {
+				// 	data: data,
+				// 	backgroundColor: ["#148AAD","#1AC1F0","#D4AC0D","#C0392B" ],
+				// },
+				{
+					data: dataDia,
+					backgroundColor: ["#148AAD","#1AC1F0","#D4AC0D","#C0392B" ],
+				}
+				],
+				labels: labels
+			},
+			options: {
+				rotation: -1 * Math.PI,
+				circumference: 1 * Math.PI,
+				legend:{
+					display: false
+				},
+				maintainAspectRatio: false,
+				responsive: true,
+				cutoutPercentage: 60,
+				tooltips: {
+
+					callbacks: {
+						label: function(tooltipItem, datas) {
+							var circulo = tooltipItem.datasetIndex;
+							var item = tooltipItem.index;
+							var total = 0;
+							var value = 0;
+
+							//definimos el total
+							for (var i = 0; i < datas.datasets[circulo].data.length; i++) {
+								total +=  parseInt(datas.datasets[circulo].data[i]);
+							}
+							value = parseInt(datas.datasets[circulo].data[item]);
+							return value + " - "+((parseInt(value)*100)/total).toFixed(2)+ "%";
+						}
+					}
+				},     
+			}
+		};
+
+		var ctx = document.getElementById('graficoAgencias').getContext('2d');
+		grafico2 = new Chart(ctx,config);
+		var desde = $("#rangoDesde").val();
+		var hasta = $("#rangoHasta").val();
+
+		param = {
+			"desde": desde,
+			"hasta": hasta
+		}
+
+		$.ajax({
+			url: 'php/carga_grafico_agencias.php',
+			data: param,
+			type: 'post',
+			beforeSend: function(respon) {    
+				$("#divEspera").show();
+			},
+			success: function (response) { 
+				$("#divEspera").hide();
+				console.log(response); 
+				// for (var i = 0; i < response[0].length; i++) {
+				// 	v = response[0][i][0];
+				// 	l = response[0][i][1];
+				// 	data.push(v);
+				// 	labels.push(l);
+				// };
+				for (var i = 0; i < response[1].length; i++) {
+					v = response[1][i][0];
+					l = response[1][i][1];
+					dataDia.push(v);
+					labels.push(l);
+				};
+
+				grafico2.update();
+				$("#legendGraficoAgencias").html(grafico2.generateLegend());
+			}, dataType: "json"
+		});
+	}
+
+	$(function() {
+		$(".input_fecha").datepicker({
+			closeText: 'Cerrar',
+			prevText: '&#x3c;Ant',
+			nextText: 'Sig&#x3e;',
+			currentText: 'Hoy',
+			monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+			'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+			monthNamesShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
+			'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+			dayNames: ['Domingo', 'Lunes', 'Martes', 'Mi&eacute;rcoles', 'Jueves', 'Viernes', 'S&aacute;bado'],
+			dayNamesShort: ['Dom', 'Lun', 'Mar', 'Mi&eacute;', 'Juv', 'Vie', 'S&aacute;b'],
+			dayNamesMin: ['&nbsp;D', 'L', 'M', 'X', 'J', 'V', 'S'],
+			weekHeader: 'Sm',
+			dateFormat: 'dd/mm/yy',
+			firstDay: 1,
+			maxDate: 0,
+			isRTL: false,
+			showMonthAfterYear: false,
+			yearSuffix: ''
+		});
+
+		$(".input_fecha2").datepicker({
+			closeText: 'Cerrar',
+			prevText: '&#x3c;Ant',
+			nextText: 'Sig&#x3e;',
+			currentText: 'Hoy',
+			monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+			'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+			monthNamesShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
+			'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+			dayNames: ['Domingo', 'Lunes', 'Martes', 'Mi&eacute;rcoles', 'Jueves', 'Viernes', 'S&aacute;bado'],
+			dayNamesShort: ['Dom', 'Lun', 'Mar', 'Mi&eacute;', 'Juv', 'Vie', 'S&aacute;b'],
+			dayNamesMin: ['&nbsp;D', 'L', 'M', 'X', 'J', 'V', 'S'],
+			weekHeader: 'Sm',
+			dateFormat: 'dd/mm/yy',
+			firstDay: 1,
+			maxDate: 0,
+			isRTL: false,
+			showMonthAfterYear: false,
+			yearSuffix: ''
+		});
+	});
+</script>
+</html>
+<style type="text/css">
+	.legend {
+		list-style:none;
+		font-size: 10pt;
+		margin-left: -40px;
+		cursor: default;
+	}
+	.legend ul li{
+		list-style:none;
+		margin-bottom: 20px;
+		display: inline;
+		margin-left: 15px;
+	}
+	.legend ul li span{ 
+		width:20px; 
+		height:8px;
+		display:inline-block; 
+		margin-right:5px; 
+		border-radius: 15px;
+
+	}
+
+</style>
