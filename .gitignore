@@ -1,0 +1,39 @@
+# Configuracion local / credenciales
+global.php
+connect.php
+config_ecommerce.php
+consulta_disponibilidad_servicios_paleteria.php
+lineaspalet.php
+ver_pod.php
+Mailin.php
+mailing/Mailin.php
+mailing/MailinV3.php
+.env
+.env.*
+
+# Logs
+log/*
+*.log
+
+# Temporales y subidas generadas
+tmp/*
+tmp_apli/*
+etiquetasMasivas/*
+*.tmp
+*.temp
+
+# Dependencias
+vendor/
+node_modules/
+
+# IDE / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Backups locales
+*.bak
+*.backup
+*.back
+*.old

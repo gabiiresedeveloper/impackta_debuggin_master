@@ -1,0 +1,4 @@
+<?php
+
+$uidCliente="6BAB7A53-3B6D-4D5A-9450-702D2FAC0B11";
+
